@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bhumika Mallapur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: clean personal portfolio a recruiter clicks through
+   IDEA a product page for one engineer: pick a project, see the problem, what she did and the result
+   PICTURE the featured-work switcher: tabs on the left, one clear project panel on the right
+   COLOUR white, ink #14171f, teal #0f766e, pale blue #eef1f8; night #0f1320
+   TYPE Plus Jakarta Sans 800 display + Inter text
+   LAYOUT laptop: one centred column up to 1080px, switcher two columns; phone: tabs scroll sideways above the panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1716);--ink:light-dark(#10201e,#e8f3f1);--mute:light-dark(#566664,#9fb5b1);--blue:light-dark(#0f766e,#4fd1bd);--soft:light-dark(#ecf6f4,#132826);--rule:light-dark(#dfe9e7,#22403c);--card:light-dark(#ffffff,#0f201e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+nav .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
+.logo{font:800 18px "Plus Jakarta Sans",sans-serif;text-decoration:none}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.links a.on{background:var(--soft);color:var(--blue)}
+section{padding-block:clamp(40px,6vw,72px);scroll-margin-top:60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--blue);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#1fa35b}
+h1{font-size:clamp(36px,5vw,52px);font-weight:800;margin:18px 0 0}
+.lede{font-size:17px;color:var(--mute);margin:16px 0 26px;max-width:52ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--rule);background:var(--card);text-decoration:none;font:500 15px Inter,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
+.btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demo{border:1.5px solid var(--rule);border-radius:20px;background:var(--card);box-shadow:0 12px 32px -18px rgba(15,118,110,.35);display:flex;flex-direction:column;overflow:hidden}
+.dhead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.dhead b{display:block;font-size:15px}
+.dhead small{color:var(--mute);font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif;flex:none}
+.chat{padding:16px;display:flex;flex-direction:column;gap:10px;height:280px;overflow-y:auto;background:var(--soft)}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .25s ease-out}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--card);border:1px solid var(--rule);border-bottom-left-radius:4px}
+.note{align-self:center;font-size:12.5px;font-weight:600;color:var(--blue);background:var(--card);border:1px dashed var(--blue);border-radius:999px;padding:4px 12px;animation:pop .25s ease-out}
+.typing{align-self:flex-start;color:var(--mute);font-size:14px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ask{padding:12px 16px 16px}
+.ask small{color:var(--mute);font-size:13px}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qs button{font:500 14px Inter,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;min-height:40px}
+.qs button:hover{border-color:var(--blue);color:var(--blue)}
+.qs button:disabled{opacity:.5;cursor:default}
+#work{background:var(--soft)}
+#work .panel,#work .tabs button{background:var(--card)}
+#work .tabs button[aria-selected=true]{background:var(--card);box-shadow:inset 4px 0 0 var(--blue)}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:26px;bottom:26px;width:2px;background:var(--rule)}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-28px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.stat{background:var(--soft);border-radius:16px;padding:18px}
+.stat b{display:block;font:800 clamp(24px,2.6vw,30px)/1.15 "Plus Jakarta Sans",sans-serif;color:var(--blue);white-space:nowrap}
+.stat span{font-size:14px;color:var(--mute)}
+h2{font-size:clamp(26px,3vw,32px);font-weight:800}
+.sub{color:var(--mute);margin:8px 0 28px}
+.switch{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tabs button{all:unset;cursor:pointer;display:block;padding:14px 16px;border-radius:14px;border:1.5px solid var(--rule);background:var(--card);transition:border-color .15s,background .15s}
+.tabs button:hover{border-color:var(--blue)}
+.tabs button[aria-selected=true]{border-color:var(--blue);background:var(--soft)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tabs b{display:block;font-weight:600}
+.tabs small{color:var(--mute);font-size:13px}
+.panel{border:1.5px solid var(--rule);border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--card);min-height:100%}
+.panel h3{font-size:24px;font-weight:800}
+.panel .ctx{color:var(--blue);font-weight:600;font-size:14px;margin-top:6px}
+.panel .what{margin:14px 0 20px}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:"✓";display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--blue);font-weight:700;font-size:14px}
+.result{margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.result b{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span,.chips button{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--ink);border:1.5px solid transparent}
+.chips button{cursor:pointer;transition:border-color .15s}
+.chips button:hover{border-color:var(--blue)}
+.chips button.on{background:var(--blue);color:#fff}
+.tl{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;padding-block:20px;border-top:1px solid var(--rule)}
+.job .when{color:var(--mute);font-size:14px;font-weight:500;padding-top:3px}
+.job h3{font-size:19px;font-weight:700}
+.job .org{color:var(--blue);font-weight:600;font-size:15px}
+.job p{margin:6px 0 0;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1.5px solid var(--rule);border-radius:18px;padding:22px;background:var(--card);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card h3{font-size:19px;font-weight:700}
+.card p{margin:8px 0 0;color:var(--mute)}
+.skillgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.skillgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sbox{border:1.5px solid var(--rule);border-radius:18px;padding:20px}
+.sbox h3{font-size:17px;font-weight:700;margin-top:14px}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font:700 14px "Plus Jakarta Sans",sans-serif}
+.sl{list-style:none;margin:12px 0 0;padding:0}
+.sl li{padding:8px 0;border-top:1px solid var(--rule);color:var(--mute);font-size:15px}
+.sl li:first-child{border-top:0}
+.used{margin-top:18px;min-height:52px;padding:14px 16px;border-radius:12px;background:var(--soft);color:var(--mute)}
+.used b{color:var(--ink)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:600px){.links a{padding:6px 8px;font-size:14px}.links{gap:0}nav .wrap{flex-wrap:wrap;row-gap:4px}.links{margin-left:-8px;width:100%}}
+.minih{font-size:20px;font-weight:800;margin:40px 0 16px}
+.gpa{display:inline-block;background:var(--soft);color:var(--blue);font-weight:600;padding:2px 10px;border-radius:999px}
+.sbox{background:var(--card)}
+.contact{background:light-dark(#0f766e,#134e4a);color:#fff;border-radius:24px;padding:clamp(28px,5vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact h2{color:#fff}
+.contact p{margin:8px 0 0;opacity:.9}
+.contact .btn{background:#fff;color:#14171f;border-color:#fff}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.copied{font-size:14px;margin-top:10px;min-height:20px}
+footer{color:var(--mute);font-size:14px;padding-block:24px}
+@media(max-width:860px){.hero,.switch,.contact{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tabs button{flex:0 0 72%;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.msg,.note{animation:none}}
+@media(max-width:600px){.cards,.skillgrid,.edu{grid-template-columns:minmax(0,1fr)}.chat{height:250px}.job{grid-template-columns:minmax(0,1fr);gap:4px}.logo{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head><body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Bhumika Mallapur<span>.</span></a>
+  <div class="links">
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<section id="top"><div class="wrap hero">
+  <div>
+    <span class="tag"><span class="dot"></span>Open to AI Engineer roles</span>
+    <h1>Hi, I'm Bhumika Mallapur. I build AI agents and LLM pipelines.</h1>
+    <p class="lede">AI Engineer at Zapcom in Bengaluru, with about 2 years of experience. I work in Python on multi-agent assistants, RAG and LLM data pipelines, and I enjoy fixing why an AI system fails with real users.</p>
+    <div class="btns">
+      <a class="btn main" href="resume.pdf">Download resume</a>
+      <a class="btn" href="https://www.linkedin.com/in/bhumika-mallapur-8617ab23b">LinkedIn</a>
+      <a class="btn" href="https://github.com/Bhumika1408">GitHub</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>7 min → &lt;1</b><span>route API response time</span></div>
+    <div class="stat"><b>3</b><span>agentic systems worked on</span></div>
+    <div class="stat"><b>~19,000</b><span>reviews re-run with zero new duplicates</span></div>
+    <div class="stat"><b>150+</b><span>unit tests across my fixes</span></div>
+</div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Featured work</h2>
+  <p class="sub">Pick a project to see the problem, what I did and the result.</p>
+  <div class="switch">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel" role="tabpanel" id="panel"></div>
+  </div>
+</div></section>
+
+<section id="experience" style="padding-top:0"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">About 2 years, from internships to AI Engineer.</p>
+  <div class="tl">
+    <div class="job"><div class="when">Apr 2025 to present</div><div><h3>AI Engineer I</h3><div class="org">Zapcom Solutions</div><p>Multi-agent assistants, RAG, LLM pipelines and an MCP test agent. See Featured work above.</p></div></div>
+    <div class="job"><div class="when">Oct 2024 to Apr 2025</div><div><h3>Associate (Internship)</h3><div class="org">Zapcom Solutions</div><p>Built a Django REST Framework and PostgreSQL backend and social media data pipelines for a travel advisory proof of concept.</p></div></div>
+    <div class="job"><div class="when">Jul 2024 to Sep 2024</div><div><h3>Data Science Intern</h3><div class="org">Perfios Software Solutions</div><p>Built accuracy scoring and evaluation frameworks for bank statement table detection and classification with computer vision and ML.</p></div></div>
+    <div class="job"><div class="when">Mar 2024 to Jul 2024</div><div><h3>Software Developer Intern</h3><div class="org">Sensory Links</div><p>Built a staff leave planner and appointment scheduling system with React and Node.js.</p></div></div>
+  </div>
+
+  <h2 style="margin-top:48px">Side projects</h2>
+  <p class="sub">From my studies.</p>
+  <div class="cards">
+    <div class="card"><h3>Credit fraud detection</h3><p>Classification on 280,000 transactions with SMOTE for class imbalance, comparing logistic regression, SVM and gradient boosting. F1 score 0.92.</p><div class="chips"><span>Python</span><span>scikit-learn</span></div></div>
+    <div class="card"><h3>Mood-based music recommender</h3><p>Classifies tracks by mood from audio features and recommends songs, evaluated with precision, recall and F1.</p><div class="chips"><span>Python</span><span>Spotify API</span></div></div>
+  </div>
+</div></section>
+
+<section id="skills" style="padding-top:0"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">The tools I use day to day.</p>
+  <div class="skillgrid">
+    <div class="sbox"><div class="ic">AI</div><h3>GenAI and agents</h3><ul class="sl"><li>OpenAI GPT and Google Gemini</li><li>RAG and hybrid search (vector, BM25, RRF)</li><li>Multi-agent orchestration and LLM agents</li><li>MCP, function calling, structured outputs</li><li>Guardrails and prompt engineering</li></ul></div>
+    <div class="sbox"><div class="ic">{ }</div><h3>Backend</h3><ul class="sl"><li>Python and SQL</li><li>Flask and Django REST Framework</li><li>Celery and Redis workers</li><li>REST APIs and SQLAlchemy</li></ul></div>
+    <div class="sbox"><div class="ic">DB</div><h3>Data and ML</h3><ul class="sl"><li>ChromaDB and sentence-transformers</li><li>MySQL and PostgreSQL</li><li>scikit-learn, TensorFlow, OpenCV</li><li>Google OR-Tools, Pandas, NumPy</li></ul></div>
+    <div class="sbox"><div class="ic">&#9729;</div><h3>Cloud and testing</h3><ul class="sl"><li>AWS (EC2, S3, Lambda) and Azure</li><li>Docker</li><li>pytest and Playwright</li><li>Git and Postman</li></ul></div>
+  </div>
+  <h3 class="minih">Education and certifications</h3>
+  <div class="edu">
+    <div class="sbox"><div class="ic">&#127891;</div><h3>B.Tech, Computer Science and Engineering</h3><ul class="sl"><li>Dayananda Sagar University, Bengaluru</li><li>2021 to 2025</li><li><span class="gpa">GPA 9.54 / 10</span></li></ul></div>
+    <div class="sbox"><div class="ic">&#10003;</div><h3>Certifications</h3><ul class="sl"><li>Hugging Face AI Agents Course</li><li>PCEP Certified Python Programmer</li><li>Statistics for Data Science</li><li>The Complete SQL Bootcamp</li></ul></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I'm open to AI and GenAI engineering roles in Bengaluru or remote.</p>
+      <p style="font-weight:600">bhumikamallapur1408@gmail.com</p>
+      <div class="copied" id="copied"></div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="btn ghost" href="mailto:bhumikamallapur1408@gmail.com">Send email</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Bhumika Mallapur</div></footer>
+
+<script>
+{
+const P=[
+ {id:'guest',name:'AI guest assistant',short:'Multi-agent chat with RAG',ctx:'Hospitality client, WhatsApp and web chat',
+  what:'Hotel guests chat with it before and during their stay. An orchestrator sends each message to a specialist agent (dining, hotel info, local experiences, service requests), and each agent answers from that hotel\'s own data with hybrid RAG.',
+  did:['Built the live-agent handoff and the callback flow in both bots.','Fixed the bot saying "you\'re connected" before any agent was assigned.','Found three causes of false escalations and fixed each one.','Added the knowledge-base-first rule, the fallback to tickets, ticket guardrails and a scope guard.'],
+  result:'When the bot can\'t answer, the guest gets a ticket or a person instead of a guess.',
+  tech:['OpenAI','Multi-agent','RAG','ChromaDB','BM25 + RRF','Flask','Redis','Celery']},
+ {id:'reviews',name:'Review analytics pipeline',short:'LLM pipeline, batch processing',ctx:'Same hospitality client',
+  what:'Reads guest reviews and conversations and pulls out what went well, what went wrong and what to improve, grouped by department, using OpenAI batch jobs with structured JSON output.',
+  did:['Built the daily multi-language AI summary for hotel staff.','Found 83 duplicate rows from three causes; fixed the prompt, added a dedupe step and made batch saves safe to run twice.','Added sub-categories with a shared Redis list for consistent naming.','Fixed reviews where nothing was extracted, with prompt changes at no extra cost.'],
+  result:'A re-run of about 19,000 reviews produced no new duplicates.',
+  tech:['OpenAI Batch API','Structured outputs','Celery','MySQL','Redis','pytest']},
+ {id:'mcp',name:'Test-generation agent',short:'LLM agent with MCP',ctx:'Internal tool at Zapcom',
+  what:'An LLM agent that uses browser tools on an MCP server to explore a web app, decide each next step and write Playwright tests.',
+  did:['Wrote and improved the agent prompts.','Designed the order of steps the agent takes.','Made sure the generated tests are correct and actually run.'],
+  result:'Saves the manual work of writing test cases.',
+  tech:['LLM agents','MCP','Playwright','Python']},
+ {id:'route',name:'Route optimization engine',short:'Scheduling with OR-Tools',ctx:'Technician scheduling',
+  what:'Assigns technicians to jobs based on their skills and plans the order of their visits.',
+  did:['Designed and built the engine with Google OR-Tools, including skill-based assignment.','Deployed it on AWS EC2 with automatic start and stop to save cost.'],
+  result:'API response time went from about 7 minutes to under 1.',
+  tech:['Google OR-Tools','Python','Flask','AWS EC2']}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+tabs.innerHTML=P.map((p,i)=>`<button role="tab" id="t-${p.id}" aria-selected="${i===0}" data-i="${i}"><b>${esc(p.name)}</b><small>${esc(p.short)}</small></button>`).join('');
+function show(i){
+  const p=P[i];
+  tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  panel.innerHTML=`<h3>${esc(p.name)}</h3><div class="ctx">${esc(p.ctx)}</div><p class="what">${esc(p.what)}</p><ul class="steps">${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><div class="result"><b>Result:</b> ${esc(p.result)}</div><div class="chips">${p.tech.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=cur;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(cur+1)%P.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(cur-1+P.length)%P.length;if(n!==cur){e.preventDefault();show(n);tabs.children[n].focus()}});
+show(0);
+const copy=document.getElementById('copy'),msg=document.getElementById('copied');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('bhumikamallapur1408@gmail.com');msg.textContent='Email copied.'}catch(e){msg.textContent='Copy failed. The email is shown above.'}});
+const links=[...document.querySelectorAll('.links a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+['work','experience','skills','contact'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+}
+</script>
+</body></html>
